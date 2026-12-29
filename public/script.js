@@ -31,7 +31,7 @@ themeButton.addEventListener("click", () => {
   const theme = root.dataset.theme === "dark" ? "light" : "dark";
   setTheme(theme);
   try {
-    localStorage.setItem("theme", theme);
+    sessionStorage.setItem("theme", theme);
   } catch (e) {
     // Storage may be blocked; the switch still works for this visit.
   }
@@ -134,6 +134,16 @@ navLinks.forEach((link, i) => {
 toTop.addEventListener("click", () => (picked = null));
 
 setTheme(root.dataset.theme);
+
+// Follow the device when it switches, for example at sunset.
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", event => {
+  setTheme(event.matches ? "dark" : "light");
+  try {
+    sessionStorage.removeItem("theme");
+  } catch (e) {
+    // Nothing was stored.
+  }
+});
 addEventListener("pointermove", event => {
   mouseY = event.pointerType === "mouse" ? event.clientY : null;
   onScroll();
@@ -199,10 +209,14 @@ nav.addEventListener("pointerleave", () => {
   moveUnderline();
 });
 
-// Start in place, slide from then on, and refit when the font arrives.
+// Start in place, slide from then on, and refit when the font arrives
+// or the menu changes shape.
 nav.getBoundingClientRect();
 nav.classList.add("slide");
 if (document.fonts) document.fonts.ready.then(moveUnderline);
+if ("ResizeObserver" in window) {
+  new ResizeObserver(moveUnderline).observe(nav);
+}
 
 // Slide each divider in the first time its section comes into view.
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
@@ -218,4 +232,11 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     {rootMargin: "0px 0px -5% 0px"}
   );
   sections.forEach(section => observer.observe(section));
+
+  // The envelope is drawn anew each time the address comes into view.
+  const email = document.querySelector(".email");
+  new IntersectionObserver(entries => {
+    const latest = entries[entries.length - 1];
+    email.classList.toggle("here", latest.isIntersecting);
+  }).observe(email);
 }
