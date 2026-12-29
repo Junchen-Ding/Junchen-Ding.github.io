@@ -39,15 +39,17 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
     <link rel="manifest" href="manifest.json" />
     <script>
-      // Set the theme before first paint so the page never flashes.
+      // Set the theme before first paint so the page never flashes. It follows
+      // the device; the button overrides that until the tab is closed.
       (function () {
-        var saved = null;
+        var chosen = null;
         try {
-          saved = localStorage.getItem("theme");
+          localStorage.removeItem("theme");
+          chosen = sessionStorage.getItem("theme");
         } catch (e) {}
         var dark = matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme =
-          saved || (dark ? "dark" : "light");
+          chosen || (dark ? "dark" : "light");
       })();
     </script>
     <link
@@ -88,50 +90,7 @@
 
     <main>
       <section class="intro" id="about">
-        <div>
-          <h1>Junchen Ding <span lang="zh-Hans">丁峻晨</span></h1>
-          <p class="lead">
-            I am Junchen Ding, or you can call me Jamison, a PhD candidate at
-            the University of Wollongong. I work across software engineering,
-            security and privacy, and deep learning. My research centres on
-            security: using AI to find and assess software vulnerabilities
-            (AI4SE), and software engineering to make AI systems trustworthy
-            (SE4AI).
-          </p>
-          <div class="links">
-            <a
-              href="https://scholar.google.com/citations?user=MTlRGLoAAAAJ&amp;hl"
-              aria-label="Google Scholar"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
-                />
-              </svg>
-              <span aria-hidden="true">Google Scholar</span>
-            </a>
-            <a href="https://github.com/Junchen-Ding" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                />
-              </svg>
-              <span aria-hidden="true">GitHub</span>
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1f9CUvNqcPljwtPAsJYbIkTzv2Cw7Xaii/view?usp=sharing"
-              aria-label="Résumé"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill-rule="evenodd"
-                  d="M4 0h11l6 6v18H4zM14 1.8V7h5.2zM7.5 11v1.6h10V11zm0 4v1.6h10V15zm0 4v1.6h6V19z"
-                />
-              </svg>
-              <span aria-hidden="true">Résumé</span>
-            </a>
-          </div>
-        </div>
+        <h1>Junchen Ding <span lang="zh-Hans">丁峻晨</span></h1>
         <div class="portrait-glass">
           <img
             class="portrait"
@@ -140,6 +99,46 @@
             height="512"
             alt="Painted portrait of Junchen Ding standing in front of a waterfall"
           />
+        </div>
+        <p class="lead">
+          I am Junchen Ding, or you can call me Jamison, a PhD candidate at the
+          University of Wollongong. I work across software engineering, security
+          and privacy, and deep learning. My research centres on security: using
+          AI to find and assess software vulnerabilities (AI4SE), and software
+          engineering to make AI systems trustworthy (SE4AI).
+        </p>
+        <div class="links">
+          <a
+            href="https://scholar.google.com/citations?user=MTlRGLoAAAAJ&amp;hl"
+            aria-label="Google Scholar"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
+              />
+            </svg>
+            <span aria-hidden="true">Google Scholar</span>
+          </a>
+          <a href="https://github.com/Junchen-Ding" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+            <span aria-hidden="true">GitHub</span>
+          </a>
+          <a
+            href="https://drive.google.com/file/d/1f9CUvNqcPljwtPAsJYbIkTzv2Cw7Xaii/view?usp=sharing"
+            aria-label="Résumé"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M4 0h11l6 6v18H4zM14 1.8V7h5.2zM7.5 11v1.6h10V11zm0 4v1.6h10V15zm0 4v1.6h6V19z"
+              />
+            </svg>
+            <span aria-hidden="true">Résumé</span>
+          </a>
         </div>
       </section>
 
@@ -256,8 +255,64 @@
         <h2>Contact</h2>
         <div>
           <a class="email" href="mailto:jd073@uowmail.edu.au"
-            >jd073@uowmail.edu.au</a
-          >
+            >jd073@uowmail.edu.au
+            <svg class="envelope" viewBox="0 0 72 62" aria-hidden="true">
+              <path
+                class="sheet"
+                stroke="none"
+                d="M6.2 23.6 66.1 23.8 37 44.5z"
+              />
+              <g class="flap-open">
+                <path
+                  class="sheet"
+                  pathLength="1"
+                  d="M6.4 24.3C15 31.2 26.200 39.600 35.200 44.200c1 .4 1.900.3 2.800-.300C47 38.600 57.500 31 66 23.900"
+                />
+              </g>
+              <g class="letter">
+                <path
+                  class="sheet"
+                  pathLength="1"
+                  d="M13.300 25.600c15.200-.700 30.500-.400 45.700-.200.300 9.300.2 18.600.1 28-15.300.5-30.600.4-45.900.1-.300-9.300-.200-18.600.1-28.400"
+                />
+                <path
+                  pathLength="1"
+                  d="M19.500 31.700c4.700-1 8.200.800 12.700-.100 3.300-.600 6.200.4 9.600-.100"
+                />
+                <path
+                  pathLength="1"
+                  d="M19.700 36.900c6.400-.900 11.900.700 18.200-.100 5-.500 9.600.500 14.300-.200"
+                />
+              </g>
+              <path
+                class="sheet"
+                pathLength="1"
+                d="M6.200 23.600C15.400 31 25.700 38.700 35.100 44.300c1 .5 1.900.4 2.800-.200C47.300 38.400 57 31.200 66.100 23.800c.500 11.200.3 22.300-.1 33.400-19.900.6-39.800.3-59.700-.100-.400-11.100-.500-22.300.1-33.900"
+              />
+              <path
+                pathLength="1"
+                d="M6.900 56.500C13.500 50.900 20 45.500 26.700 40.200"
+              />
+              <path
+                pathLength="1"
+                d="M65.500 56.700C58.900 51.200 52.500 45.600 45.700 40.400"
+              />
+              <path
+                class="shade"
+                pathLength="1"
+                d="M50.500 55.300l3.700-4.700M54.200 55.400l3.200-3.900M57.900 55.500l2.300-2.700M61.300 55.600l1.300-1.500"
+              />
+              <g class="flap-shut">
+                <path
+                  class="sheet"
+                  d="M5.600 23.900C25.700 23 46 23.300 66.700 23.600 57.200 31.300 47.500 38.600 37.900 44.400c-.900.500-1.800.6-2.800.1C25.400 38.900 15.500 31.500 5.200 23.200"
+                />
+                <path
+                  class="seal"
+                  d="M36.300 38.300c2.700-.300 4.900 1.500 5 4 .1 2.700-1.900 4.800-4.600 4.900-2.800.1-5-1.800-5-4.400 0-2.500 1.900-4.300 4.600-4.500z"
+                />
+              </g></svg
+          ></a>
           <p class="place">Sydney / Wollongong, NSW, Australia</p>
         </div>
         <figure class="network">

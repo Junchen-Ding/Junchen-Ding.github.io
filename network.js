@@ -8,7 +8,8 @@ const cities = [
   [103.8, 1.4, 5, 0, 0],
   [118.8, 32.1, 1, 0, 0],
   [116.4, 39.9, 1, 0, 0],
-  [271.8, 40.1, 1, 0, 0],
+  [271.8, 40.1, 1, -3, 1],
+  [273.1, 40.4, 1, 3, -1],
   [280, 40.4, 1, 0, 0]
 ];
 
@@ -92,7 +93,6 @@ const land = [
 
 (function () {
   const figure = document.querySelector(".network");
-  const narrow = matchMedia("(max-width: 44rem)");
   const scale = 2.133;
 
   function add(parent, tag, attributes) {
@@ -105,20 +105,11 @@ const land = [
   }
 
   const svg = add(figure, "svg", {
+    viewBox: "8 0 760 330",
     role: "img",
     "aria-label": "World map with lines from Wollongong to co-authors abroad"
   });
   figure.prepend(svg);
-
-  // Phones leave out Africa and Europe to keep the rest readable.
-  function crop() {
-    svg.setAttribute(
-      "viewBox",
-      narrow.matches ? "190 0 510 330" : "8 0 760 330"
-    );
-  }
-  crop();
-  narrow.addEventListener("change", crop);
 
   let dots = "";
   land.forEach((marks, r) => {
