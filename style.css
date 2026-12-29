@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Sacramento";
-  src: url("fonts/Sacramento-Regular.ttf") format("truetype");
+  font-family: "Meddon";
+  src: url("fonts/Meddon.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -55,6 +55,7 @@ a:hover {
 }
 p {
   margin: 0 0 1rem;
+  text-wrap: pretty;
 }
 svg {
   width: 1.25rem;
@@ -101,7 +102,7 @@ footer {
 .site-title {
   margin-right: auto;
   color: var(--ink);
-  font: 2.6rem/1 "Sacramento", var(--serif);
+  font: 1.6rem/1 "Meddon", var(--serif);
   white-space: nowrap;
   text-decoration: none;
 }
@@ -365,7 +366,7 @@ footer {
     padding-block: 0.25rem 0.5rem;
   }
   .site-title {
-    font-size: 2.2rem;
+    font-size: 1.4rem;
   }
   nav {
     order: 3;
