@@ -3,93 +3,261 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="google-site-verification" content="wOsNuIzzrt3DRaj9gWrp16H3eXTXxKoKvhxW_6SMGkg" />
-    <!-- Edit meta tags for SEO -->
-<!--    <title>Junchen Ding | PhD Candidate @ UOW</title>-->
-<!--    <meta name="title" content="Junchen Ding | PhD Candidate @ UOW">-->
-<!--    <meta name="description" content="Hello from Junchen Ding">-->
     <title>Junchen Ding | Personal Homepage</title>
-    <meta name="title" content="Junchen Ding">
-    <meta name="description" content="Junchen Ding's personal homepage. PhD Candidate at the University of Wollongong (UOW), formerly MPhil at UNSW. Research interests: AI Security, LLM Reasoning, and CVE vulnerability report quality." />
-    <meta name="keywords" content="Junchen Ding, University of Wollongong, UOW, University of New South Wales, UNSW, CVE, AI Security, LLM, Vulnerability Analysis" />
-
-    <!-- Open Graph / Facebook -->
-<!--    <meta property="og:type" content="website">-->
-<!--    <meta property="og:url" content="https://developerfolio.js.org/">-->
-<!--    <meta property="og:title" content="DeveloperFolio | Developer Portfolio Template">-->
-<!--    <meta property="og:description" content="Software Developer Portfolio Template that helps you showcase your work and skills as a software developer">-->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://Junchen-Ding.github.io/">
-    <meta property="og:title" content="Junchen Ding's Homepage | PhD Candidate @ UOW">
-    <meta property="og:description" content="Personal portfolio of Junchen Ding. Researching AI Security, LLM Reasoning, and CVE quality at University of Wollongong.">
-    <!-- Link to a hosted image -->
-    <!-- <meta property="og:image" content=""> -->
-    
-    <!-- Twitter -->
-<!--    <meta property="twitter:card" content="summary_large_image">-->
-<!--    <meta property="twitter:url" content="https://developerfolio.js.org/">-->
-<!--    <meta property="twitter:title" content="DeveloperFolio | Developer Portfolio Template">-->
-<!--    <meta property="twitter:description" content="Software Developer Portfolio Template that helps you showcase your work and skills as a software developer">-->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://Junchen-Ding.github.io/">
-    <meta property="twitter:title" content="Junchen Ding's Homepage | AI Security Researcher">
-    <meta property="twitter:description" content="PhD Candidate at UOW, focusing on Vulnerability Analysis and Large Language Models.">
-    <!-- Link to a hosted image -->
-    <!-- <meta property="twitter:image" content=""> -->
-
-    <meta name="msapplication-TileColor" content="#603cba">
-    <meta name="theme-color" content="#6c63ff" />
-
-    <!-- Customize icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png?v8=qAJ44G5Bm7">
-    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png?v8=qAJ44G5Bm7">
-    <link rel="mask-icon" href="%PUBLIC_URL%/safari-pinned-tab.svg?v8=qAJ44G5Bm7" color="#885bd5">
-    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico?v8=qAJ44G5Bm7">
-    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png?v8=qAJ44G5Bm7">
-	  <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    
-    <link rel=preload href="/static/media/Montserrat-Regular.ee653992.ttf" as="font" type="font/woff" crossorigin>
-    <link rel=preload href="/static/media/Agustina.21f233e1.woff" as="font" type="font/woff" crossorigin>
-    
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-135618960-2"></script>
+    <meta
+      name="description"
+      content="Junchen Ding (Jamison), PhD candidate at the University of Wollongong, researching LLM red teaming, reasoning and trustworthiness, and software security."
+    />
+    <meta
+      name="google-site-verification"
+      content="wOsNuIzzrt3DRaj9gWrp16H3eXTXxKoKvhxW_6SMGkg"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://junchen-ding.github.io/" />
+    <meta property="og:title" content="Junchen Ding | Personal Homepage" />
+    <meta
+      property="og:description"
+      content="PhD candidate at the University of Wollongong, researching LLM red teaming, reasoning and trustworthiness, and software security."
+    />
+    <meta
+      property="og:image"
+      content="https://junchen-ding.github.io/images/jamisonphoto.jpg"
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-135618960-2');
+      // Set the theme before first paint so the page never flashes.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          saved || (dark ? "dark" : "light");
+      })();
     </script>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/FortAwesome/Font-Awesome@5.15.4/css/all.min.css">
-
-
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
+    <link
+      rel="preload"
+      href="fonts/Sacramento-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <body id="top">
+    <a class="skip" href="#about">Skip to content</a>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="site-title" href="#top">Junchen Ding</a>
+        <nav aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#education">Education</a>
+          <a href="#teaching">Teaching</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme" type="button" aria-label="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <main>
+      <section class="intro" id="about">
+        <div>
+          <h1>Junchen Ding <span lang="zh-Hans">丁峻晨</span></h1>
+          <p class="lead">
+            I am a PhD candidate at the University of Wollongong, working across
+            software engineering, security and privacy, and deep learning. I
+            study where large language models fail: how they are jailbroken, how
+            their reasoning differs from ours, and whether security work can
+            rely on them. You can also call me Jamison.
+          </p>
+          <div class="links">
+            <a
+              href="https://scholar.google.com/citations?user=MTlRGLoAAAAJ&amp;hl"
+              aria-label="Google Scholar"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
+                />
+              </svg>
+              <span aria-hidden="true">Google Scholar</span>
+            </a>
+            <a href="https://github.com/Junchen-Ding" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+              <span aria-hidden="true">GitHub</span>
+            </a>
+            <a
+              href="https://drive.google.com/file/d/1f9CUvNqcPljwtPAsJYbIkTzv2Cw7Xaii/view?usp=sharing"
+              aria-label="Résumé"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M4 0h11l6 6v18H4zM14 1.8V7h5.2zM7.5 11v1.6h10V11zm0 4v1.6h10V15zm0 4v1.6h6V19z"
+                />
+              </svg>
+              <span aria-hidden="true">Résumé</span>
+            </a>
+          </div>
+        </div>
+        <img
+          class="portrait"
+          src="images/jamisonphoto.jpg"
+          width="512"
+          height="512"
+          alt="Painted portrait of Junchen Ding standing in front of a waterfall"
+        />
+      </section>
+
+      <section id="research">
+        <h2>Research</h2>
+        <div>
+          <dl class="topics">
+            <dt>Red Teaming Large Language Models</dt>
+            <dd>Finding how models can be misused.</dd>
+            <dt>Reasoning and Trustworthiness</dt>
+            <dd>Testing how well models reason, and when to trust them.</dd>
+            <dt>AI4SE and SE4AI</dt>
+            <dd>
+              AI for better software, and software engineering for safer AI.
+            </dd>
+            <dt>AI for Science</dt>
+            <dd>Exploring how AI can support scientific research.</dd>
+          </dl>
+          <p>
+            My papers are listed on
+            <a
+              href="https://scholar.google.com/citations?user=MTlRGLoAAAAJ&amp;hl"
+              >Google Scholar</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <div>
+          <article class="school">
+            <div class="logo">
+              <img
+                class="on-light"
+                src="images/uow-light.png"
+                width="1040"
+                height="342"
+                alt="University of Wollongong logo"
+              />
+              <img
+                class="on-dark"
+                src="images/uow-dark.png"
+                width="1040"
+                height="336"
+                alt="University of Wollongong logo"
+              />
+            </div>
+            <div>
+              <h3>University of Wollongong</h3>
+              <p class="degree">Doctor of Philosophy (PhD)</p>
+              <p class="dates">July 2026 – present</p>
+              <ul class="details">
+                <li>
+                  Supervisors:
+                  <a href="https://siqima.me/">Assoc. Prof. Siqi Ma</a>,
+                  <a href="https://sites.google.com/view/willy-susilo/"
+                    >Dist. Prof. Willy Susilo</a
+                  >
+                </li>
+                <li>Institute of Cybersecurity and Cryptology (IC2)</li>
+                <li>School of Computing and Information Technology</li>
+              </ul>
+            </div>
+          </article>
+          <article class="school">
+            <div class="logo">
+              <img
+                class="on-light"
+                src="images/unsw-light.png"
+                width="915"
+                height="383"
+                alt="UNSW Sydney logo"
+              />
+              <img
+                class="on-dark"
+                src="images/unsw-dark.png"
+                width="918"
+                height="385"
+                alt="UNSW Sydney logo"
+              />
+            </div>
+            <div>
+              <h3>University of New South Wales</h3>
+              <p class="degree">Master of Philosophy (MPhil) in Engineering</p>
+              <p class="dates">February 2024 – June 2026</p>
+              <ul class="details">
+                <li>
+                  Supervisors:
+                  <a href="https://thepatrickstar.github.io/">Dr. Yuekang Li</a
+                  >,
+                  <a href="https://www.unsw.edu.au/staff/hui-guo"
+                    >Dr. Hui Guo</a
+                  >
+                </li>
+                <li>School of Computer Science and Engineering</li>
+                <li>Average: HD</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="teaching">
+        <h2>Teaching</h2>
+        <div class="course">
+          <h3>COMP3142 Software Testing and Quality Assurance</h3>
+          <p class="degree">Tutor, University of New South Wales</p>
+          <p class="dates">May 2025 – September 2026</p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div>
+          <p>
+            <a href="mailto:jd073@uowmail.edu.au">jd073@uowmail.edu.au</a><br />
+            Sydney / Wollongong, NSW, Australia
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2023–2026 Junchen Ding</footer>
+
+    <a class="to-top" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
+    </a>
+
+    <script src="script.js"></script>
   </body>
 </html>

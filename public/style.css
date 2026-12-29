@@ -1,0 +1,413 @@
+@font-face {
+  font-family: "Sacramento";
+  src: url("fonts/Sacramento-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* Light: cream letter paper. Dark: the coat navy of the portrait. */
+:root {
+  color-scheme: light;
+  --paper: #f4ead2;
+  --ink: #29272b;
+  --muted: #665c49;
+  --rule: #cdbc92;
+  --rule-strong: #8a6d33;
+  --accent: #2c4a86;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161b26;
+  --ink: #e6e4d8;
+  --muted: #a3a9b5;
+  --rule: #323a4a;
+  --rule-strong: #8593b0;
+  --accent: #a9c0ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.25rem/1.65 var(--serif);
+  overflow-x: clip;
+  transition: background-color 0.4s;
+}
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+p {
+  margin: 0 0 1rem;
+}
+svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 3;
+  background: var(--paper);
+}
+
+/* Navigation */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.4s;
+}
+.bar-inner,
+main,
+footer {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+.bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  min-height: 4rem;
+}
+.site-title {
+  margin-right: auto;
+  color: var(--ink);
+  font: 2.6rem/1 "Sacramento", var(--serif);
+  white-space: nowrap;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 1.5rem;
+  margin-right: 0.5rem;
+}
+nav a {
+  padding-block: 0.35rem;
+  color: var(--muted);
+  font-size: 1rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+/* script.js sets the transform for the Dock-style magnification. */
+nav a,
+.links a {
+  transition: transform 0.25s ease-out;
+}
+.magnify a {
+  transition-duration: 0.08s;
+}
+nav a:hover,
+nav a[aria-current] {
+  color: var(--ink);
+  border-color: currentColor;
+}
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+/* The sun sets as the moon rises, and the other way round. */
+.theme svg {
+  grid-area: 1 / 1;
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.35s;
+}
+.theme:hover svg {
+  transform: scale(1.2);
+}
+[data-theme="light"] .theme .sun {
+  opacity: 0;
+  transform: rotate(120deg) scale(0.3);
+}
+[data-theme="dark"] .theme .moon {
+  opacity: 0;
+  transform: rotate(-120deg) scale(0.3);
+}
+
+/* Sections: heading in the margin, text in the main column */
+section {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 2rem;
+  position: relative;
+  padding-block: 3.5rem;
+}
+
+/* Divider above each section: slides in from the left when it comes into
+   view, then grows longer, thicker and deeper while its section is being
+   read (.current, set by script.js) or hovered. */
+section + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80%;
+  height: 1px;
+  background: var(--rule);
+  transition: width 0.6s ease-in-out, height 0.6s ease-in-out,
+    background-color 0.6s ease-in-out;
+}
+section + section.current::before {
+  width: 100%;
+  height: 2.5px;
+  background: var(--rule-strong);
+}
+@media (hover: hover) {
+  section + section:hover::before {
+    width: 100%;
+    height: 2.5px;
+    background: var(--rule-strong);
+  }
+}
+.animate section + section:not(.seen)::before {
+  width: 0;
+}
+.intro {
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 4rem;
+  align-items: center;
+  padding-block: 5rem;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+}
+h1 span {
+  color: var(--muted);
+  font-size: 0.55em;
+  white-space: nowrap;
+}
+h2 {
+  font-size: 1.75rem;
+  font-style: italic;
+}
+h3 {
+  font-size: 1.75rem;
+}
+.lead {
+  max-width: 36rem;
+  font-size: 1.45rem;
+}
+.links {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  margin: 2rem 0 0 -0.4rem;
+}
+.links a {
+  position: relative;
+  display: block;
+  padding: 0.4rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.links svg {
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: currentColor;
+  stroke: none;
+}
+.links span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+}
+.links a:hover span,
+.links a:focus-visible span {
+  opacity: 1;
+}
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.topics {
+  margin: 0 0 1.5rem;
+}
+.topics dt {
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+.topics dd {
+  max-width: 36rem;
+  margin: 0.15rem 0 1.25rem;
+  color: var(--muted);
+}
+
+/* Education and teaching. Sizes step down: school, details, degree, dates. */
+.school {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 2rem;
+}
+.school + .school {
+  margin-top: 2.5rem;
+}
+.details {
+  margin: 0;
+  padding: 0;
+  font-size: 1.15rem;
+  list-style: none;
+}
+.degree {
+  margin: 0.4rem 0 0;
+  font-size: 1.075rem;
+  font-style: italic;
+}
+.dates {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.school .dates {
+  margin-bottom: 0.6rem;
+}
+.logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 4.75rem;
+  object-fit: contain;
+  object-position: left;
+}
+[data-theme="light"] .on-dark,
+[data-theme="dark"] .on-light {
+  display: none;
+}
+
+footer {
+  padding-block: 2rem 3rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 44rem) {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+  .bar-inner {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-block: 0.25rem 0.5rem;
+  }
+  .site-title {
+    font-size: 2.2rem;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    margin-right: 0;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+  nav a {
+    font-size: 0.95rem;
+  }
+  section,
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 2.5rem;
+  }
+  .portrait {
+    order: -1;
+    width: 12rem;
+  }
+  .school {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .details li + li {
+    margin-top: 0.4rem;
+  }
+  .details li {
+    line-height: 1.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body,
+  .bar,
+  .to-top,
+  .theme svg,
+  nav a,
+  .links a,
+  section + section::before {
+    transition: none;
+  }
+}

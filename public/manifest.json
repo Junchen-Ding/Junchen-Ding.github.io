@@ -1,6 +1,6 @@
 {
-  "short_name": "DeveloperFolio",
-  "name": "DeveloperFolio",
+  "short_name": "Junchen Ding",
+  "name": "Junchen Ding",
   "icons": [
     {
       "src": "/favicon.ico",
@@ -19,7 +19,7 @@
     }
   ],
   "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#6c63ff",
-  "background_color": "#ffffff"
+  "display": "browser",
+  "theme_color": "#f4ead2",
+  "background_color": "#f4ead2"
 }
