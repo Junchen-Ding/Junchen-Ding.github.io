@@ -18,6 +18,7 @@
   --accent: #2c4a86;
   --home: #2c4a86;
   --sheet: #fbf5e5;
+  --land: #b9a476;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
     Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
 }
@@ -34,6 +35,7 @@
   --accent: #a9c0ee;
   --home: #e8c06a;
   --sheet: #232a39;
+  --land: #4b5569;
 }
 
 * {
@@ -550,22 +552,59 @@ h3 {
   /* The sign-off moves up beside the caption. */
   margin: 1.75rem 0 -3.25rem;
 }
-.network svg {
-  display: block;
+/* Land is painted on the canvas, lines and cities lie above it. Its edges fade
+   once there is more to see beyond them. */
+.map {
+  --fade: 0%;
+  position: relative;
+  aspect-ratio: 760 / 330;
+  cursor: zoom-in;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade) calc(100% - var(--fade)),
+      transparent
+    ),
+    linear-gradient(
+      transparent,
+      #000 calc(2 * var(--fade)) calc(100% - 2 * var(--fade)),
+      transparent
+    );
+  mask-composite: intersect;
+}
+.map canvas,
+.map svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+.map canvas {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.map.ready canvas {
+  opacity: 1;
+}
+.map svg {
+  --mark: 1;
   stroke: none;
 }
-.network .land {
-  fill: none;
-  stroke: color-mix(in srgb, var(--rule-strong) 30%, var(--rule));
-  stroke-width: 2.4px;
-  stroke-linecap: round;
+.map.zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+.map.dragging {
+  cursor: grabbing;
 }
 .network .route {
   fill: none;
   stroke: var(--rule-strong);
-  stroke-width: 1.2px;
+  stroke-width: calc(1.2px * var(--mark));
 }
 .network circle {
   fill: var(--rule-strong);
@@ -574,21 +613,51 @@ h3 {
   fill: var(--home);
 }
 .network figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
   margin-top: 0.75rem;
   color: var(--muted);
   font-size: 1.05rem;
   font-style: italic;
+}
+.network button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-block: -0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.2s, opacity 0.2s;
+}
+.network button:first-of-type {
+  margin-left: 0.5rem;
+}
+.network button:hover {
+  color: var(--ink);
+}
+.network button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.network button svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 .signature {
   grid-column: 1 / -1;
   place-self: end;
   margin: 0;
   padding-top: 1.5rem;
-  font-style: italic;
+  font: 1.15rem/1.6 "Meddon", var(--serif);
+  white-space: nowrap;
 }
 .signature span {
-  font: 2.2rem/1.6 "Meddon", var(--serif);
-  white-space: nowrap;
+  font-size: 2.2rem;
 }
 
 footer {
@@ -683,11 +752,11 @@ footer {
   }
   /* The whole map is small here, so its lines and cities are drawn bolder. */
   .network .route {
-    stroke-width: 1.8px;
+    stroke-width: calc(1.8px * var(--mark));
   }
   .network circle {
     stroke: var(--rule-strong);
-    stroke-width: 3px;
+    stroke-width: calc(3px * var(--mark));
   }
   .network .home {
     stroke: var(--home);
@@ -720,6 +789,7 @@ footer {
   nav.slide::after,
   .links a,
   .envelope g,
+  .map canvas,
   section + section::before {
     transition: none;
   }
