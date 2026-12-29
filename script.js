@@ -1,12 +1,25 @@
 const root = document.documentElement;
 const themeButton = document.querySelector(".theme");
+const bar = document.querySelector(".bar");
 const toTop = document.querySelector(".to-top");
-const navLinks = [...document.querySelectorAll("nav a")];
+const nav = document.querySelector("nav");
+const navLinks = [...nav.querySelectorAll("a")];
 const sections = navLinks.map(link => document.querySelector(link.hash));
 
-// A clicked link stays highlighted until the reader scrolls on their own,
-// even when the page is too short to bring its section to the top.
+// A clicked link stays highlighted until the reader scrolls on their own.
 let picked = null;
+
+// Height of the mouse in the window, or null when there is none.
+let mouseY = null;
+
+// Where the reader is in the menu: 1 is the second link, 1.5 is halfway from
+// there to the third.
+let place = 0;
+
+// Mouse position along the menu, or null when it is elsewhere, and how far
+// each link is magnified.
+let menuX = null;
+const magnified = new Map();
 
 function setTheme(theme) {
   root.dataset.theme = theme;
@@ -27,21 +40,85 @@ themeButton.addEventListener("click", () => {
 function onScroll() {
   toTop.classList.toggle("show", scrollY > 200);
 
-  // The section crossing the reading line is the current one. The line sits
-  // at 35% of the window and slides to the bottom as the page runs out, so
-  // the short last sections get their turn too.
-  const max = root.scrollHeight - innerHeight;
-  const slide = Math.min(max, innerHeight * 0.65);
-  const progress = max > 0 ? Math.max(0, 1 - (max - scrollY) / slide) : 0;
-  const line = innerHeight * (0.35 + 0.65 * progress);
-  const reached = sections.filter(
-    section => section.getBoundingClientRect().top <= line
-  );
-  const current = picked || reached.pop();
+  // The menu goes by the height where a clicked section comes to rest.
+  const rest = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  place = picked ? sections.indexOf(picked) : placeAt(rest + 1);
+  const current = sections[Math.round(place)];
   navLinks.forEach((link, i) => {
     if (sections[i] === current) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
-    sections[i].classList.toggle("current", sections[i] === current);
+  });
+  moveUnderline();
+
+  // Dividers respond to the mouse, otherwise to a line where people read.
+  const overPage = mouseY !== null && mouseY >= bar.offsetHeight;
+  if (!overPage && picked) {
+    sections.forEach(section => setNear(section, section === picked ? 1 : 0));
+  } else {
+    blendDividers(overPage ? mouseY : innerHeight * 0.35);
+  }
+}
+
+// Ease in and out between 0 and 1.
+function smooth(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function placeAt(y) {
+  const tops = sections.map(section => section.getBoundingClientRect().top);
+  const i = Math.max(tops.filter(top => top <= y).length - 1, 0);
+  if (i === tops.length - 1) return i;
+  const share = (y - tops[i]) / (tops[i + 1] - tops[i]);
+  return i + smooth(Math.min(Math.max(share, 0), 1));
+}
+
+// Put the menu underline below the mouse, or else where the reader is. In
+// between two links it takes a width and height in between.
+function moveUnderline() {
+  const spots = navLinks.map(link => {
+    const {move, scale} = magnified.get(link) || {move: 0, scale: 1};
+    return {
+      centre: link.offsetLeft + link.offsetWidth / 2 + move,
+      bottom: link.offsetTop + (link.offsetHeight * (1 + scale)) / 2,
+      width: link.offsetWidth * scale
+    };
+  });
+  let at = place;
+  if (menuX !== null) {
+    const next = spots.findIndex(spot => spot.centre >= menuX);
+    if (next === -1) at = spots.length - 1;
+    else if (next === 0) at = 0;
+    else {
+      const before = spots[next - 1].centre;
+      at = next - 1 + (menuX - before) / (spots[next].centre - before);
+    }
+  }
+  const from = spots[Math.floor(at)];
+  const to = spots[Math.ceil(at)];
+  const mix = key => from[key] + (to[key] - from[key]) * (at % 1);
+  const width = mix("width");
+  nav.style.setProperty("--line-x", `${mix("centre") - width / 2}px`);
+  nav.style.setProperty("--line-y", `${mix("bottom")}px`);
+  nav.style.setProperty("--line-width", `${width}px`);
+}
+
+function setNear(section, near) {
+  section.style.setProperty("--near", near.toFixed(3));
+}
+
+// Hand over gradually from the divider above y to the one below it. Both are
+// at one half in the middle of the section.
+function blendDividers(y) {
+  const tops = sections.map(section => section.getBoundingClientRect().top);
+  sections.forEach((section, i) => {
+    const before = i > 0 ? tops[i - 1] : -Infinity;
+    const after = i < tops.length - 1 ? tops[i + 1] : Infinity;
+    const share =
+      y < tops[i]
+        ? (y - before) / (tops[i] - before)
+        : (after - y) / (after - tops[i]);
+    const near = Number.isNaN(share) ? 1 : Math.min(Math.max(share, 0), 1);
+    setNear(section, smooth(near));
   });
 }
 
@@ -57,6 +134,14 @@ navLinks.forEach((link, i) => {
 toTop.addEventListener("click", () => (picked = null));
 
 setTheme(root.dataset.theme);
+addEventListener("pointermove", event => {
+  mouseY = event.pointerType === "mouse" ? event.clientY : null;
+  onScroll();
+});
+root.addEventListener("pointerleave", () => {
+  mouseY = null;
+  onScroll();
+});
 addEventListener("scroll", onScroll, {passive: true});
 addEventListener("resize", onScroll);
 onScroll();
@@ -86,18 +171,38 @@ function dock(container, growth, reach) {
     items.forEach(({scale, extra}, i) => {
       const move = shift + extra / 2;
       links[i].style.transform = `translateX(${move}px) scale(${scale})`;
+      magnified.set(links[i], {move, scale});
       shift += extra;
     });
   });
 
   container.addEventListener("pointerleave", () => {
     container.classList.remove("magnify");
-    links.forEach(link => (link.style.transform = ""));
+    links.forEach(link => {
+      link.style.transform = "";
+      magnified.delete(link);
+    });
   });
 }
 
-dock(document.querySelector("nav"), 0.4, 120);
+dock(nav, 0.4, 120);
 dock(document.querySelector(".links"), 0.5, 100);
+
+// These run after the ones in dock(), once the links know their new size.
+nav.addEventListener("pointermove", event => {
+  if (event.pointerType !== "mouse") return;
+  menuX = event.clientX - nav.getBoundingClientRect().left;
+  moveUnderline();
+});
+nav.addEventListener("pointerleave", () => {
+  menuX = null;
+  moveUnderline();
+});
+
+// Start in place, slide from then on, and refit when the font arrives.
+nav.getBoundingClientRect();
+nav.classList.add("slide");
+if (document.fonts) document.fonts.ready.then(moveUnderline);
 
 // Slide each divider in the first time its section comes into view.
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
